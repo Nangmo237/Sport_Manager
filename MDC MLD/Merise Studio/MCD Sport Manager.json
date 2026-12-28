@@ -1,7 +1,7 @@
 {
  "v": 1,
  "name": "MCD Sport Manager",
- "seq": 50,
+ "seq": 51,
  "entities": [
   {
    "id": "e5",
@@ -28,7 +28,7 @@
      "id": "t2",
      "name": "nom_equipe",
      "type": "VARCHAR",
-     "size": "20",
+     "size": "50",
      "pk": false,
      "nullable": false,
      "unique": true,
@@ -43,7 +43,7 @@
      "id": "t3",
      "name": "ville",
      "type": "VARCHAR",
-     "size": "30",
+     "size": "50",
      "pk": false,
      "nullable": false,
      "unique": false,
@@ -96,7 +96,7 @@
      "id": "t7",
      "name": "libelle_poste",
      "type": "VARCHAR",
-     "size": "20",
+     "size": "50",
      "pk": false,
      "nullable": false,
      "unique": true,
@@ -109,11 +109,11 @@
     },
     {
      "id": "t8",
-     "name": "min_vitesse",
+     "name": "poids_vitesse",
      "type": "INT",
      "size": "",
      "pk": false,
-     "nullable": true,
+     "nullable": false,
      "unique": false,
      "auto": false,
      "def": "0",
@@ -124,11 +124,11 @@
     },
     {
      "id": "t9",
-     "name": "min_endurance",
+     "name": "poids_endurance",
      "type": "INT",
      "size": "",
      "pk": false,
-     "nullable": true,
+     "nullable": false,
      "unique": false,
      "auto": false,
      "def": "0",
@@ -139,11 +139,11 @@
     },
     {
      "id": "t10",
-     "name": "min_force",
+     "name": "poids_force",
      "type": "INT",
      "size": "",
      "pk": false,
-     "nullable": true,
+     "nullable": false,
      "unique": false,
      "auto": false,
      "def": "0",
@@ -154,14 +154,29 @@
     },
     {
      "id": "t11",
-     "name": "min_technique",
+     "name": "poids_technique",
      "type": "INT",
      "size": "",
      "pk": false,
-     "nullable": true,
+     "nullable": false,
      "unique": false,
      "auto": false,
      "def": "0",
+     "desc": "",
+     "rule": "",
+     "check": "",
+     "idx": false
+    },
+    {
+     "id": "t50",
+     "name": "seuil_min",
+     "type": "INT",
+     "size": "",
+     "pk": false,
+     "nullable": false,
+     "unique": false,
+     "auto": false,
+     "def": "",
      "desc": "",
      "rule": "",
      "check": "",
@@ -194,7 +209,7 @@
      "id": "t14",
      "name": "nom_joueur",
      "type": "VARCHAR",
-     "size": "20",
+     "size": "50",
      "pk": false,
      "nullable": false,
      "unique": false,
@@ -209,7 +224,7 @@
      "id": "t15",
      "name": "prenom_joueur",
      "type": "VARCHAR",
-     "size": "20",
+     "size": "50",
      "pk": false,
      "nullable": false,
      "unique": false,
@@ -247,7 +262,7 @@
      "def": "",
      "desc": "",
      "rule": "",
-     "check": "",
+     "check": "BETWEEN 0 AND 100",
      "idx": false
     },
     {
@@ -262,7 +277,7 @@
      "def": "",
      "desc": "",
      "rule": "",
-     "check": "",
+     "check": "BETWEEN 0 AND 100",
      "idx": false
     },
     {
@@ -277,7 +292,7 @@
      "def": "",
      "desc": "",
      "rule": "",
-     "check": "",
+     "check": "BETWEEN 0 AND 100",
      "idx": false
     },
     {
@@ -292,7 +307,7 @@
      "def": "",
      "desc": "",
      "rule": "",
-     "check": "",
+     "check": "BETWEEN 0 AND 100",
      "idx": false
     },
     {
@@ -360,7 +375,7 @@
      "def": "NULL",
      "desc": "",
      "rule": "",
-     "check": "",
+     "check": ">= 0",
      "idx": false
     },
     {
@@ -375,7 +390,7 @@
      "def": "NULL",
      "desc": "",
      "rule": "",
-     "check": "",
+     "check": ">= 0",
      "idx": false
     },
     {
@@ -387,7 +402,7 @@
      "nullable": false,
      "unique": false,
      "auto": false,
-     "def": "",
+     "def": "À venir",
      "desc": "",
      "rule": "",
      "check": "",
@@ -401,7 +416,7 @@
    "id": "a29",
    "name": "OCCUPER",
    "x": -430,
-   "y": 242,
+   "y": 262,
    "attrs": [],
    "tmp": "POSTE_JOUEUR"
   },
@@ -415,7 +430,7 @@
   },
   {
    "id": "a35",
-   "name": "VISITER",
+   "name": "RECEVOIR",
    "x": 219,
    "y": 290,
    "attrs": [],
@@ -423,7 +438,7 @@
   },
   {
    "id": "a38",
-   "name": "RECEVOIR",
+   "name": "VISITER",
    "x": 34,
    "y": 291,
    "attrs": [],
@@ -447,7 +462,7 @@
      "def": "NULL",
      "desc": "",
      "rule": "",
-     "check": "",
+     "check": "BETWEEN 0 AND 10",
      "idx": false
     },
     {
@@ -533,7 +548,7 @@
    "id": "l30",
    "a": "a29",
    "e": "e22",
-   "min": "1",
+   "min": "0",
    "max": "1",
    "role": "",
    "cif": false,
@@ -670,7 +685,7 @@
  },
  "settings": {
   "engine": "mariadb",
-  "dbName": "ma_base",
+  "dbName": "sport_manager",
   "createDb": true,
   "drop": true,
   "fkMode": "alter",
